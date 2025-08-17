@@ -6,10 +6,15 @@
     "dev": "next dev --turbopack -p 9002",
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
     "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
-    "build": "next build && next export",
+    "build": "next build",
+    "export": "next export",
+    "build:export": "next build",
+    "build:static": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "deploy": "npm run build:static && gh-pages -d out",
+    "deploy:clean": "gh-pages -d out --clean"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.14.1",
